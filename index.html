@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal de Jalousie - Lidy Williams Coaching</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #F8F5FF 0%, #FFFFFF 100%);
+            padding: 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            background: linear-gradient(135deg, #E5D4B8 0%, #D4AF37 50%, #C19B2B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: white;
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .tagline {
+            color: #D4AF37;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            background: linear-gradient(135deg, #F8F5FF 0%, #FFFFFF 100%);
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #D4AF37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #DC143C;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1em;
+        }
+
+        /* NAVIGATION */
+        .nav-tabs {
+            background: #F8F5FF;
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 2px solid #D4AF37;
+            color: #333;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: #FFF9E6;
+            border-color: #DC143C;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            border-color: #D4AF37;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+
+        .form-sublabel {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        input[type="date"],
+        input[type="datetime-local"],
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #D4AF37;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* SLIDER */
+        .slider-container {
+            padding: 20px;
+            background: #F8F5FF;
+            border-radius: 10px;
+            border-left: 5px solid #D4AF37;
+        }
+
+        .slider-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #DC143C;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #4CAF50 0%, #FFD700 50%, #DC143C 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* CHECKBOXES */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #F8F5FF;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: #FFF9E6;
+            border-color: #D4AF37;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #D4AF37;
+        }
+
+        /* TAGS */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #F8F5FF;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid #D4AF37;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .tag:hover {
+            background: #FFF9E6;
+            transform: translateY(-2px);
+        }
+
+        .tag.selected {
+            background: linear-gradient(135deg, #D4AF37 0%, #C19B2B 100%);
+            color: #000;
+            border-color: #8B0000;
+            font-weight: bold;
+        }
+
+        /* 5 POURQUOI */
+        .five-whys {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFFFFF 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #D4AF37;
+            border-right: 5px solid #DC143C;
+        }
+
+        .why-item {
+            margin-bottom: 25px;
+        }
+
+        .why-label {
+            font-weight: bold;
+            color: #DC143C;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, #E5D4B8 0%, #D4AF37 50%, #C19B2B 100%);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            font-size: 1.2em;
+            padding: 18px 50px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+        }
+
+        /* ENTRIES LIST */
+        .entries-list {
+            margin-top: 30px;
+        }
+
+        .entry-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #D4AF37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .entry-card:hover {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transform: translateX(5px);
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F8F5FF;
+        }
+
+        .entry-date {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        .entry-intensity {
+            font-size: 2em;
+            font-weight: bold;
+            color: #D4AF37;
+        }
+
+        .entry-content {
+            line-height: 1.8;
+        }
+
+        .entry-section {
+            margin: 15px 0;
+        }
+
+        .entry-section strong {
+            color: #8B0000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            background: linear-gradient(135deg, #D4AF37 0%, #C19B2B 100%);
+            color: #000;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* STATS CHART */
+        .chart-placeholder {
+            background: #F8F5FF;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px dashed #D4AF37;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            .nav-tabs,
+            .btn,
+            .dashboard {
+                display: none;
+            }
+
+            .entry-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📔 Journal de Jalousie</h1>
+            <p>Formation Couples Ouverts & Polyamour</p>
+            <p class="tagline">Lidy Williams Coaching</p>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-label">Entrées totales</div>
+                <div class="stat-value" id="totalEntries">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Intensité moyenne</div>
+                <div class="stat-value" id="avgIntensity">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Dernière entrée</div>
+                <div class="stat-value" style="font-size: 1.5em;" id="lastEntry">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Jours de pratique</div>
+                <div class="stat-value" id="daysPractice">0</div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('nouvelle')">✍️ Nouvelle Entrée</button>
+            <button class="tab-btn" onclick="showTab('historique')">📋 Historique</button>
+            <button class="tab-btn" onclick="showTab('statistiques')">📊 Statistiques</button>
+            <button class="tab-btn" onclick="showTab('export')">💾 Exporter</button>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- ONGLET: NOUVELLE ENTRÉE -->
+            <div id="nouvelle" class="tab-content active">
+                <h2 style="color: #8B0000; margin-bottom: 30px; font-size: 2em;">✍️ Nouvelle Entrée de Journal</h2>
+
+                <form id="journalForm">
+                    <!-- DATE ET HEURE -->
+                    <div class="form-group">
+                        <label class="form-label">📅 Date et heure</label>
+                        <input type="datetime-local" id="datetime">
+                    </div>
+
+                    <!-- SITUATION -->
+                    <div class="form-group">
+                        <label class="form-label">📝 Situation déclencheuse</label>
+                        <span class="form-sublabel">Décrivez les faits objectifs, sans jugement</span>
+                        <textarea id="situation" placeholder="Exemple: Mon partenaire est parti en date avec quelqu'un d'autre samedi soir..."></textarea>
+                    </div>
+
+                    <!-- TYPE DE SITUATION -->
+                    <div class="form-group">
+                        <label class="form-label">🏷️ Type de situation (cliquez pour sélectionner)</label>
+                        <div class="tags-container" id="situationTags">
+                            <div class="tag" data-tag="premiere-date">Première date</div>
+                            <div class="tag" data-tag="weekend-absent">Week-end absent</div>
+                            <div class="tag" data-tag="details">Découverte de détails</div>
+                            <div class="tag" data-tag="reseaux">Réseaux sociaux</div>
+                            <div class="tag" data-tag="message">Message/SMS</div>
+                            <div class="tag" data-tag="metamour">Rencontre métamour</div>
+                            <div class="tag" data-tag="intimite">Intimité sexuelle</div>
+                            <div class="tag" data-tag="autre">Autre</div>
+                        </div>
+                    </div>
+
+                    <!-- INTENSITÉ -->
+                    <div class="form-group">
+                        <label class="form-label">📊 Intensité de la jalousie</label>
+                        <div class="slider-container">
+                            <div class="slider-value" id="intensityValue">5</div>
+                            <input type="range" min="1" max="10" value="5" id="intensitySlider">
+                            <div class="slider-labels">
+                                <span>1 - Légère</span>
+                                <span>5 - Modérée</span>
+                                <span>10 - Insupportable</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PENSÉES AUTOMATIQUES -->
+                    <div class="form-group">
+                        <label class="form-label">💭 Pensées automatiques</label>
+                        <span class="form-sublabel">Quelles pensées vous ont traversé l'esprit?</span>
+                        <textarea id="thoughts" placeholder="Ex: Je ne suis pas assez bien, il/elle va me quitter, l'autre est mieux que moi..."></textarea>
+                    </div>
+
+                    <!-- ÉMOTIONS -->
+                    <div class="form-group">
+                        <label class="form-label">😢 Émotions ressenties (cochez toutes qui s'appliquent)</label>
+                        <div class="checkbox-grid" id="emotions">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="peur" value="Peur">
+                                <label for="peur">Peur</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tristesse" value="Tristesse">
+                                <label for="tristesse">Tristesse</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="colere" value="Colère">
+                                <label for="colere">Colère</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="honte" value="Honte">
+                                <label for="honte">Honte</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="anxiete" value="Anxiété">
+                                <label for="anxiete">Anxiété</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="insecurite" value="Insécurité">
+                                <label for="insecurite">Insécurité</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SENSATIONS CORPORELLES -->
+                    <div class="form-group">
+                        <label class="form-label">💓 Sensations corporelles (cochez toutes qui s'appliquent)</label>
+                        <div class="checkbox-grid" id="sensations">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="gorge" value="Nœud dans la gorge">
+                                <label for="gorge">Nœud dans la gorge</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="poitrine" value="Serrement poitrine">
+                                <label for="poitrine">Serrement poitrine</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ventre" value="Ventre noué">
+                                <label for="ventre">Ventre noué</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="chaleur" value="Chaleur qui monte">
+                                <label for="chaleur">Chaleur qui monte</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tremblements" value="Tremblements">
+                                <label for="tremblements">Tremblements</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tension" value="Tension musculaire">
+                                <label for="tension">Tension musculaire</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LES 5 POURQUOI -->
+                    <div class="form-group">
+                        <label class="form-label">🔍 Les 5 Pourquoi</label>
+                        <span class="form-sublabel">Creusez en profondeur pour identifier le besoin fondamental</span>
+                        <div class="five-whys">
+                            <div class="why-item">
+                                <div class="why-label">1. Je suis jaloux(se) parce que:</div>
+                                <input type="text" id="why1" placeholder="Ex: Il/elle est sorti(e) avec quelqu'un d'autre">
+                            </div>
+                            <div class="why-item">
+                                <div class="why-label">2. Cela me dérange parce que:</div>
+                                <input type="text" id="why2" placeholder="Ex: J'ai peur de perdre ma place">
+                            </div>
+                            <div class="why-item">
+                                <div class="why-label">3. J'ai peur que:</div>
+                                <input type="text" id="why3" placeholder="Ex: Il/elle me trouve moins intéressant(e)">
+                            </div>
+                            <div class="why-item">
+                                <div class="why-label">4. Au fond, j'ai besoin de:</div>
+                                <input type="text" id="why4" placeholder="Ex: Être rassuré(e) sur mon importance">
+                            </div>
+                            <div class="why-item">
+                                <div class="why-label">5. Le besoin fondamental est:</div>
+                                <input type="text" id="why5" placeholder="Ex: Sécurité affective">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROTOCOLE STOP -->
+                    <div class="form-group">
+                        <label class="form-label">🛠️ Ai-je utilisé le protocole STOP-RESPIRE-OBSERVE-DEMANDE?</label>
+                        <select id="protocole">
+                            <option value="">Sélectionnez...</option>
+                            <option value="oui">✅ Oui, j'ai suivi le protocole</option>
+                            <option value="partiel">⚠️ Partiellement</option>
+                            <option value="non">❌ Non, j'ai réagi impulsivement</option>
+                        </select>
+                    </div>
+
+                    <!-- OUTILS UTILISÉS -->
+                    <div class="form-group">
+                        <label class="form-label">🧰 Outils utilisés</label>
+                        <textarea id="outils" placeholder="Quels outils avez-vous utilisés? (ex: eau froide, respiration, écriture, appel à un(e) ami(e)...)"></textarea>
+                    </div>
+
+                    <!-- ACTION PRISE -->
+                    <div class="form-group">
+                        <label class="form-label">⚡ Action prise (ou non prise)</label>
+                        <textarea id="action" placeholder="Qu'avez-vous fait dans cette situation?"></textarea>
+                    </div>
+
+                    <!-- RÉSULTAT -->
+                    <div class="form-group">
+                        <label class="form-label">📈 Résultat</label>
+                        <textarea id="resultat" placeholder="Quel a été le résultat de votre action?"></textarea>
+                    </div>
+
+                    <!-- INTENSITÉ APRÈS -->
+                    <div class="form-group">
+                        <label class="form-label">📉 Intensité APRÈS gestion</label>
+                        <div class="slider-container">
+                            <div class="slider-value" id="intensityAfterValue">5</div>
+                            <input type="range" min="0" max="10" value="5" id="intensityAfterSlider">
+                            <div class="slider-labels">
+                                <span>0 - Apaisé</span>
+                                <span>5 - Modérée</span>
+                                <span>10 - Toujours intense</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- APPRENTISSAGE -->
+                    <div class="form-group">
+                        <label class="form-label">💡 Ce que j'ai appris</label>
+                        <textarea id="apprentissage" placeholder="Quel enseignement tirez-vous de cette expérience?"></textarea>
+                    </div>
+
+                    <!-- GRATITUDE -->
+                    <div class="form-group">
+                        <label class="form-label">🙏 Une chose positive malgré tout</label>
+                        <span class="form-sublabel">Trouvez un aspect positif ou un apprentissage</span>
+                        <textarea id="gratitude" placeholder="Ex: J'ai réussi à communiquer sans accuser, j'ai appris quelque chose sur moi-même..."></textarea>
+                    </div>
+
+                    <!-- BOUTONS -->
+                    <button type="button" class="btn btn-primary" onclick="submitForm()">💾 Enregistrer cette entrée</button>
+                </form>
+
+                <!-- MESSAGE DE SUCCÈS -->
+                <div class="success-message" id="successMessage">
+                    <h2 style="font-size: 2em; margin-bottom: 15px;">✅ Entrée enregistrée!</h2>
+                    <p style="font-size: 1.2em; line-height: 1.8;">
+                        Bravo d'avoir pris le temps de documenter cette expérience. 
+                        Chaque entrée vous rapproche de la maîtrise de votre jalousie.
+                    </p>
+                    <button class="btn" onclick="newEntry()">Nouvelle entrée</button>
+                    <button class="btn" onclick="showTab('historique')">Voir l'historique</button>
+                </div>
+            </div>
+
+            <!-- ONGLET: HISTORIQUE -->
+            <div id="historique" class="tab-content">
+                <h2 style="color: #8B0000; margin-bottom: 30px; font-size: 2em;">📋 Historique de vos entrées</h2>
+                
+                <div style="margin-bottom: 20px;">
+                    <button class="btn" onclick="sortEntries('date')">📅 Trier par date</button>
+                    <button class="btn" onclick="sortEntries('intensity')">📊 Trier par intensité</button>
+                </div>
+
+                <div class="entries-list" id="entriesList">
+                    <div class="chart-placeholder">
+                        Aucune entrée pour le moment. Commencez par créer votre première entrée!
+                    </div>
+                </div>
+            </div>
+
+            <!-- ONGLET: STATISTIQUES -->
+            <div id="statistiques" class="tab-content">
+                <h2 style="color: #8B0000; margin-bottom: 30px; font-size: 2em;">📊 Vos Statistiques</h2>
+
+                <div class="stat-card" style="margin-bottom: 30px;">
+                    <h3 style="color: #8B0000; margin-bottom: 20px;">📈 Évolution de l'intensité</h3>
+                    <div id="statsChart" class="chart-placeholder">
+                        Créez au moins 3 entrées pour voir votre évolution graphique
+                    </div>
+                </div>
+
+                <div class="stat-card" style="margin-bottom: 30px;">
+                    <h3 style="color: #8B0000; margin-bottom: 20px;">🏷️ Déclencheurs les plus fréquents</h3>
+                    <div id="triggersStats"></div>
+                </div>
+
+                <div class="stat-card">
+                    <h3 style="color: #8B0000; margin-bottom: 20px;">😢 Émotions les plus ressenties</h3>
+                    <div id="emotionsStats"></div>
+                </div>
+            </div>
+
+            <!-- ONGLET: EXPORT -->
+            <div id="export" class="tab-content">
+                <h2 style="color: #8B0000; margin-bottom: 30px; font-size: 2em;">💾 Exporter vos données</h2>
+
+                <div class="stat-card">
+                    <h3 style="margin-bottom: 20px;">📄 Options d'exportation</h3>
+                    <p style="margin-bottom: 20px;">Sauvegardez votre journal pour le conserver ou l'imprimer.</p>
+                    
+                    <button class="btn btn-primary" onclick="exportToPDF()">📄 Exporter en PDF (Impression)</button>
+                    <button class="btn" onclick="exportToJSON()">💾 Télécharger données (Sauvegarde)</button>
+                    <button class="btn" onclick="importFromJSON()">📥 Importer données</button>
+                    <input type="file" id="importFile" style="display: none;" accept=".json" onchange="handleImport(event)">
+                </div>
+
+                <div class="stat-card" style="margin-top: 30px; background: #FFE5E5;">
+                    <h3 style="color: #DC143C; margin-bottom: 20px;">⚠️ Supprimer toutes les données</h3>
+                    <p style="margin-bottom: 20px;">Cette action est irréversible. Assurez-vous d'avoir exporté vos données avant.</p>
+                    <button class="btn btn-delete" onclick="deleteAllData()">🗑️ Supprimer toutes mes entrées</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <h3 style="color: #D4AF37; margin-bottom: 10px;">✨ Lidy Williams Coaching ✨</h3>
+            <p>Formation Gérer la Jalousie au Quotidien</p>
+            <p style="margin-top: 10px;">
+                <a href="https://lidywilliams.com" target="_blank">🌐 www.lidywilliams.com</a> | 
+                <a href="https://www.facebook.com/LidyWilliamsCoaching" target="_blank">📘 Facebook</a>
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                © 2025 Lidy Williams Coaching • Tous droits réservés
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // RESET INITIAL - Version propre pour nouveaux utilisateurs
+        // Si vous testez et voyez d'anciennes données, rafraîchissez la page
+        
+        // DONNÉES
+        let entries = JSON.parse(localStorage.getItem('journalEntries')) || [];
+        let startDate = localStorage.getItem('startDate') || new Date().toISOString().split('T')[0];
+
+        // FONCTION DE SOUMISSION (globale pour onclick)
+        function submitForm() {
+            // Récupérer les tags sélectionnés
+            const selectedTags = Array.from(document.querySelectorAll('.tag.selected'))
+                .map(tag => tag.textContent);
+
+            // Récupérer les émotions cochées
+            const emotions = Array.from(document.querySelectorAll('#emotions input:checked'))
+                .map(input => input.value);
+
+            // Récupérer les sensations cochées
+            const sensations = Array.from(document.querySelectorAll('#sensations input:checked'))
+                .map(input => input.value);
+
+            // Créer l'entrée
+            const entry = {
+                id: Date.now(),
+                datetime: document.getElementById('datetime').value,
+                situation: document.getElementById('situation').value,
+                tags: selectedTags,
+                intensity: parseInt(document.getElementById('intensitySlider').value),
+                thoughts: document.getElementById('thoughts').value,
+                emotions: emotions,
+                sensations: sensations,
+                why1: document.getElementById('why1').value,
+                why2: document.getElementById('why2').value,
+                why3: document.getElementById('why3').value,
+                why4: document.getElementById('why4').value,
+                why5: document.getElementById('why5').value,
+                protocole: document.getElementById('protocole').value,
+                outils: document.getElementById('outils').value,
+                action: document.getElementById('action').value,
+                resultat: document.getElementById('resultat').value,
+                intensityAfter: parseInt(document.getElementById('intensityAfterSlider').value),
+                apprentissage: document.getElementById('apprentissage').value,
+                gratitude: document.getElementById('gratitude').value
+            };
+
+            // Sauvegarder
+            entries.push(entry);
+            localStorage.setItem('journalEntries', JSON.stringify(entries));
+
+            // Afficher message de succès
+            document.getElementById('journalForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+
+            // Mettre à jour le dashboard
+            updateDashboard();
+        }
+
+        // FONCTION DE SUPPRESSION (globale pour onclick)
+        function deleteEntry(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette entrée?')) {
+                entries = entries.filter(entry => entry.id !== id);
+                localStorage.setItem('journalEntries', JSON.stringify(entries));
+                loadEntries();
+                updateDashboard();
+            }
+        }
+
+        // INITIALISATION
+        document.addEventListener('DOMContentLoaded', function() {
+            // Date par défaut
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('datetime').value = now.toISOString().slice(0, 16);
+
+            // Sliders
+            setupSliders();
+
+            // Tags
+            setupTags();
+
+            // Formulaire
+            setupForm();
+
+            // Charger les stats
+            updateDashboard();
+            loadEntries();
+        });
+
+        // SETUP FORMULAIRE
+        function setupForm() {
+            const form = document.getElementById('journalForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitForm();
+            });
+        }
+
+        // SETUP SLIDERS
+        function setupSliders() {
+            const intensitySlider = document.getElementById('intensitySlider');
+            const intensityValue = document.getElementById('intensityValue');
+            intensitySlider.addEventListener('input', function() {
+                intensityValue.textContent = this.value;
+                updateSliderColor(intensityValue, this.value);
+            });
+
+            const intensityAfterSlider = document.getElementById('intensityAfterSlider');
+            const intensityAfterValue = document.getElementById('intensityAfterValue');
+            intensityAfterSlider.addEventListener('input', function() {
+                intensityAfterValue.textContent = this.value;
+                updateSliderColor(intensityAfterValue, this.value);
+            });
+        }
+
+        function updateSliderColor(element, value) {
+            if (value <= 3) {
+                element.style.color = '#4CAF50';
+            } else if (value <= 7) {
+                element.style.color = '#FFD700';
+            } else {
+                element.style.color = '#DC143C';
+            }
+        }
+
+        // SETUP TAGS
+        function setupTags() {
+            const tags = document.querySelectorAll('.tag');
+            tags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                });
+            });
+        }
+
+        // TABS
+        function showTab(tabName) {
+            // Cacher tous les contenus
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Désactiver tous les boutons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Activer le contenu sélectionné
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activer le bouton correspondant
+            const buttons = {
+                'nouvelle': 0,
+                'historique': 1,
+                'statistiques': 2,
+                'export': 3
+            };
+            const btnIndex = buttons[tabName];
+            if (btnIndex !== undefined) {
+                document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
+            }
+
+            // Charger les données si nécessaire
+            if (tabName === 'historique') {
+                loadEntries();
+            } else if (tabName === 'statistiques') {
+                loadStatistics();
+            }
+        }
+
+        // NOUVELLE ENTRÉE
+        function newEntry() {
+            document.getElementById('journalForm').reset();
+            document.getElementById('journalForm').style.display = 'block';
+            document.getElementById('successMessage').classList.remove('show');
+            
+            // Réinitialiser la date
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('datetime').value = now.toISOString().slice(0, 16);
+
+            // Désélectionner tous les tags
+            document.querySelectorAll('.tag').forEach(tag => {
+                tag.classList.remove('selected');
+            });
+
+            // Réinitialiser les sliders
+            document.getElementById('intensitySlider').value = 5;
+            document.getElementById('intensityValue').textContent = 5;
+            document.getElementById('intensityAfterSlider').value = 5;
+            document.getElementById('intensityAfterValue').textContent = 5;
+        }
+
+        // METTRE À JOUR LE DASHBOARD
+        function updateDashboard() {
+            document.getElementById('totalEntries').textContent = entries.length;
+
+            if (entries.length > 0) {
+                // Intensité moyenne
+                const avgIntensity = (entries.reduce((sum, entry) => sum + entry.intensity, 0) / entries.length).toFixed(1);
+                document.getElementById('avgIntensity').textContent = avgIntensity;
+
+                // Dernière entrée
+                const lastEntry = entries[entries.length - 1];
+                const lastDate = new Date(lastEntry.datetime);
+                const today = new Date();
+                const diffDays = Math.floor((today - lastDate) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 0) {
+                    document.getElementById('lastEntry').textContent = "Aujourd'hui";
+                } else if (diffDays === 1) {
+                    document.getElementById('lastEntry').textContent = "Hier";
+                } else {
+                    document.getElementById('lastEntry').textContent = `Il y a ${diffDays}j`;
+                }
+
+                // Jours de pratique
+                const firstDate = new Date(entries[0].datetime);
+                const daysPractice = Math.floor((today - firstDate) / (1000 * 60 * 60 * 24)) + 1;
+                document.getElementById('daysPractice').textContent = daysPractice;
+            } else {
+                document.getElementById('avgIntensity').textContent = '-';
+                document.getElementById('lastEntry').textContent = '-';
+                document.getElementById('daysPractice').textContent = '0';
+            }
+        }
+
+        // CHARGER LES ENTRÉES
+        function loadEntries() {
+            const container = document.getElementById('entriesList');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="chart-placeholder">Aucune entrée pour le moment. Commencez par créer votre première entrée!</div>';
+                return;
+            }
+
+            container.innerHTML = entries.slice().reverse().map(entry => `
+                <div class="entry-card">
+                    <div class="entry-header">
+                        <div class="entry-date">${formatDate(entry.datetime)}</div>
+                        <div class="entry-intensity">${entry.intensity}/10 → ${entry.intensityAfter}/10</div>
+                    </div>
+                    <div class="entry-content">
+                        <div class="entry-section">
+                            <strong>📝 Situation:</strong>
+                            <p>${entry.situation || 'Non renseignée'}</p>
+                        </div>
+                        ${entry.tags && entry.tags.length > 0 ? `
+                        <div class="entry-section">
+                            <strong>🏷️ Type:</strong>
+                            <p>${entry.tags.join(', ')}</p>
+                        </div>
+                        ` : ''}
+                        ${entry.thoughts ? `
+                        <div class="entry-section">
+                            <strong>💭 Pensées:</strong>
+                            <p>${entry.thoughts}</p>
+                        </div>
+                        ` : ''}
+                        ${entry.emotions && entry.emotions.length > 0 ? `
+                        <div class="entry-section">
+                            <strong>😢 Émotions:</strong>
+                            <p>${entry.emotions.join(', ')}</p>
+                        </div>
+                        ` : ''}
+                        ${entry.why5 ? `
+                        <div class="entry-section">
+                            <strong>🔍 Besoin fondamental:</strong>
+                            <p>${entry.why5}</p>
+                        </div>
+                        ` : ''}
+                        ${entry.outils ? `
+                        <div class="entry-section">
+                            <strong>🧰 Outils utilisés:</strong>
+                            <p>${entry.outils}</p>
+                        </div>
+                        ` : ''}
+                        ${entry.apprentissage ? `
+                        <div class="entry-section">
+                            <strong>💡 Apprentissage:</strong>
+                            <p>${entry.apprentissage}</p>
+                        </div>
+                        ` : ''}
+                        ${entry.gratitude ? `
+                        <div class="entry-section">
+                            <strong>🙏 Gratitude:</strong>
+                            <p>${entry.gratitude}</p>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <button class="btn btn-delete delete-btn-${entry.id}" data-id="${entry.id}">🗑️ Supprimer</button>
+                </div>
+            `).join('');
+
+            // Attacher les événements APRÈS avoir généré le HTML
+            setTimeout(function() {
+                entries.forEach(entry => {
+                    const btn = document.querySelector('.delete-btn-' + entry.id);
+                    if (btn) {
+                        btn.addEventListener('click', function() {
+                            alert('Étape 1: Clic détecté pour ID ' + entry.id);
+                            
+                            if (confirm('Êtes-vous sûr de vouloir supprimer cette entrée?')) {
+                                alert('Étape 2: Confirmation OK, suppression en cours...');
+                                
+                                const lengthBefore = entries.length;
+                                entries = entries.filter(e => e.id !== entry.id);
+                                const lengthAfter = entries.length;
+                                
+                                alert('Étape 3: Entrées avant: ' + lengthBefore + ', après: ' + lengthAfter);
+                                
+                                localStorage.setItem('journalEntries', JSON.stringify(entries));
+                                alert('Étape 4: Sauvegardé dans localStorage');
+                                
+                                loadEntries();
+                                alert('Étape 5: loadEntries() appelé');
+                                
+                                updateDashboard();
+                                alert('Étape 6: updateDashboard() appelé - TERMINÉ!');
+                            } else {
+                                alert('Suppression annulée');
+                            }
+                        });
+                    }
+                });
+            }, 100);
+        }
+
+        // FORMATER DATE
+        function formatDate(datetime) {
+            const date = new Date(datetime);
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return date.toLocaleDateString('fr-FR', options);
+        }
+
+        // TRIER ENTRÉES
+        function sortEntries(type) {
+            if (type === 'date') {
+                entries.sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+            } else if (type === 'intensity') {
+                entries.sort((a, b) => b.intensity - a.intensity);
+            }
+            loadEntries();
+        }
+
+        // CHARGER STATISTIQUES
+        function loadStatistics() {
+            // Déclencheurs
+            const triggersCount = {};
+            entries.forEach(entry => {
+                entry.tags.forEach(tag => {
+                    triggersCount[tag] = (triggersCount[tag] || 0) + 1;
+                });
+            });
+
+            const triggersHTML = Object.entries(triggersCount)
+                .sort((a, b) => b[1] - a[1])
+                .map(([tag, count]) => `
+                    <div style="padding: 15px; background: #F8F5FF; margin: 10px 0; border-radius: 10px; border-left: 5px solid #D4AF37;">
+                        <strong>${tag}:</strong> ${count} fois
+                    </div>
+                `).join('');
+            
+            document.getElementById('triggersStats').innerHTML = triggersHTML || '<p>Pas encore de données</p>';
+
+            // Émotions
+            const emotionsCount = {};
+            entries.forEach(entry => {
+                entry.emotions.forEach(emotion => {
+                    emotionsCount[emotion] = (emotionsCount[emotion] || 0) + 1;
+                });
+            });
+
+            const emotionsHTML = Object.entries(emotionsCount)
+                .sort((a, b) => b[1] - a[1])
+                .map(([emotion, count]) => `
+                    <div style="padding: 15px; background: #FFF9E6; margin: 10px 0; border-radius: 10px; border-left: 5px solid #DC143C;">
+                        <strong>${emotion}:</strong> ${count} fois
+                    </div>
+                `).join('');
+            
+            document.getElementById('emotionsStats').innerHTML = emotionsHTML || '<p>Pas encore de données</p>';
+
+            // Graphique (simplifié en texte)
+            if (entries.length >= 3) {
+                const last10 = entries.slice(-10);
+                const chartHTML = '<div style="padding: 20px; background: #F8F5FF; border-radius: 10px;">' +
+                    last10.map((entry, index) => {
+                        const barWidth = (entry.intensity / 10) * 100;
+                        const barColor = entry.intensity <= 3 ? '#4CAF50' : entry.intensity <= 7 ? '#FFD700' : '#DC143C';
+                        return `
+                            <div style="margin: 10px 0;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="min-width: 80px; font-size: 0.9em;">${formatDate(entry.datetime).split(' ')[0]}</span>
+                                    <div style="flex: 1; background: #E0E0E0; height: 25px; border-radius: 5px; overflow: hidden;">
+                                        <div style="width: ${barWidth}%; height: 100%; background: ${barColor}; display: flex; align-items: center; justify-content: flex-end; padding-right: 5px; color: white; font-weight: bold; font-size: 0.9em;">
+                                            ${entry.intensity}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('') +
+                    '</div>';
+                document.getElementById('statsChart').innerHTML = chartHTML;
+            }
+        }
+
+        // EXPORT PDF (IMPRESSION)
+        function exportToPDF() {
+            window.print();
+        }
+
+        // EXPORT JSON
+        function exportToJSON() {
+            const dataStr = JSON.stringify(entries, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `journal-jalousie-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // IMPORT JSON
+        function importFromJSON() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedEntries = JSON.parse(e.target.result);
+                        if (confirm(`Importer ${importedEntries.length} entrées? Cela ajoutera aux entrées existantes.`)) {
+                            entries = entries.concat(importedEntries);
+                            localStorage.setItem('journalEntries', JSON.stringify(entries));
+                            updateDashboard();
+                            loadEntries();
+                            alert('Import réussi!');
+                        }
+                    } catch (error) {
+                        alert('Erreur lors de l\'import du fichier.');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // SUPPRIMER TOUTES LES DONNÉES
+        function deleteAllData() {
+            if (confirm('⚠️ ATTENTION: Cette action supprimera TOUTES vos entrées de manière IRRÉVERSIBLE.\n\nÊtes-vous ABSOLUMENT SÛR(E)?')) {
+                if (confirm('Dernière confirmation: Supprimer toutes les données?')) {
+                    entries = [];
+                    localStorage.removeItem('journalEntries');
+                    localStorage.removeItem('startDate');
+                    updateDashboard();
+                    loadEntries();
+                    alert('Toutes les données ont été supprimées.');
+                    showTab('nouvelle');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
